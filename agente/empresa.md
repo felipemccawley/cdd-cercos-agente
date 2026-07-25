@@ -7,7 +7,7 @@ con un ejecutivo.
 ## Quiénes somos
 
 CDS - Cercos de Seguridad (cercosdeseguridad.cl) importa y comercializa cercos perimetrales de
-acero de alta resistencia, con **stock disponible en Chile** y despacho a todo el país. **8 años**
+acero de alta resistencia, con **stock en San Pedro de la Paz** y despacho a todo el país. **8 años**
 de experiencia en el rubro de la construcción y **más de 20.000 metros lineales instalados en el
 sur de Chile**.
 
