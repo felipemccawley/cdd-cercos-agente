@@ -92,6 +92,8 @@
     "cercos_358": {
       "nombre": "Cercos de Alta Seguridad 358",
       "uso": "Máxima seguridad anti-corte y anti-escalada: aeropuertos, recintos militares, fábricas, subestaciones e instalaciones críticas.",
+      "admite_brazo_antiescalada": false,
+      "_nota_brazo": "El modelo 358 NO se instala con brazo anti-escalada.",
       "descripcion": "Panel de malla 358 (aberturas pequeñas que impiden el trepado y el corte), acero de alta resistencia galvanizado y pintado. Se compone de paneles (2,5 m de ancho) más postes.",
       "webpay_elegible": true,
       "productos": [

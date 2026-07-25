@@ -192,21 +192,40 @@ def cotizar_cerco(producto_id: str, metros_lineales: float) -> dict:
     iva = round(neto * IVA)
     total = round(neto + iva)
 
+    # Medidas de los materiales y profundidad de enterrado del poste (= largo poste − alto panel).
+    alto_panel = panel.get("alto_m")
+    largo_poste = poste.get("largo_m")
+    enterrado_m = None
+    if isinstance(alto_panel, (int, float)) and isinstance(largo_poste, (int, float)):
+        enterrado_m = round(largo_poste - alto_panel, 2)
+    admite_brazo = cat.get("admite_brazo_antiescalada", True)
+
     resultado = {
         "ok": True,
         "producto": prod.get("nombre"),
         "producto_id": producto_id,
         "metros_solicitados": metros,
         "cobertura_m": cobertura,
-        "paneles": {"cantidad": n_paneles, "precio_neto_unit_clp": p_panel, "neto_clp": round(neto_paneles)},
-        "postes": {"cantidad": n_postes, "precio_neto_unit_clp": p_poste, "neto_clp": round(neto_postes)},
+        "paneles": {"cantidad": n_paneles, "precio_neto_unit_clp": p_panel, "neto_clp": round(neto_paneles),
+                    "medida_m": f"{alto_panel} x {panel.get('ancho_m')}" if alto_panel else None},
+        "postes": {"cantidad": n_postes, "precio_neto_unit_clp": p_poste, "neto_clp": round(neto_postes),
+                   "largo_m": largo_poste, "seccion": poste.get("seccion")},
+        "instalacion": {
+            "postes_enterrados_m": enterrado_m,
+            "detalle": (f"SOLO si el cliente pregunta cómo se instala: el poste va enterrado "
+                        f"{enterrado_m} m (la diferencia entre el poste de {largo_poste} m y la malla "
+                        f"de {alto_panel} m) y afianzado con un poyo/dado de hormigón."
+                        if enterrado_m is not None else None),
+        },
+        "admite_brazo_antiescalada": admite_brazo,
         "neto_clp": round(neto),
         "iva_clp": iva,
         "total_clp": total,
         "moneda": "CLP",
         "nota": ("Incluye paneles + postes + fijaciones (por poste) + espárragos de anclaje "
                  "(1 por poste). Postes calculados como paneles + 1 (tramo recto). El total es del "
-                 "material; el despacho lo cotiza y coordina un ejecutivo."),
+                 "material; el despacho lo cotiza y coordina un ejecutivo."
+                 + ("" if admite_brazo else " Este modelo NO admite brazo anti-escalada.")),
     }
     if fijaciones_out:
         resultado["fijaciones"] = fijaciones_out
