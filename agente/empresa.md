@@ -37,6 +37,7 @@ sur de Chile**.
 
 - **Horario (sala de ventas y WhatsApp):** lunes a viernes 9:00–18:30, sábado 9:00–14:00.
 - **Canales:** sitio web cercosdeseguridad.cl, WhatsApp y correo.
+- **Teléfono de contacto:** **+56 9 8452 8392** (para clientes que prefieran llamar).
 - **Postventa / contacto:** Ventas@cercosdeseguridad.cl.
 
 ## Pagos y facturación
@@ -60,4 +61,4 @@ sur de Chile**.
 - **IVA en el checkout:** los precios del sitio son netos; confirmar si el checkout agrega el 19%
   automáticamente, para que el total que dice el agente coincida con lo cobrado.
 - **Poste del panel 358:** confirmar sección exacta y compatibilidad.
-- **Teléfono para llamadas** y **redes sociales activas:** por confirmar.
+- **Redes sociales activas:** por confirmar.
