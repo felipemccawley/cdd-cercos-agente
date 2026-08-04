@@ -2,7 +2,8 @@
 
 - Si hay credenciales (`KOMMO_SUBDOMAIN` + `KOMMO_TOKEN`), crea el lead REAL vía la API v4:
   lead + contacto (nombre, teléfono, correo) + una nota con todo el detalle del proyecto.
-  El Round Robin lo dispara Kommo automáticamente al entrar el lead al pipeline configurado.
+  El vendedor responsable se asigna por round robin desde la planilla (ver `vendedores.py`);
+  si no hay planilla configurada, Kommo asigna según su propia configuración.
 - Si no hay credenciales, cae a modo SIMULADO (registra en leads_simulados.jsonl).
 
 Variables de entorno:
@@ -19,6 +20,8 @@ import uuid
 from datetime import datetime
 
 import httpx
+
+from . import vendedores
 
 _EJECUTIVOS = ["Ejecutivo 1", "Ejecutivo 2", "Ejecutivo 3", "Ejecutivo 4", "Ejecutivo 5"]
 _PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -70,6 +73,12 @@ def _crear_lead_real(datos: dict, subdominio: str, token: str) -> dict:
     if os.getenv("KOMMO_STATUS_ID"):
         lead["status_id"] = int(os.getenv("KOMMO_STATUS_ID"))
 
+    # Round robin de vendedores (desde la planilla de Google Sheets). Si no hay planilla o
+    # ningún vendedor disponible hoy, se omite y Kommo asigna según su configuración.
+    _vendedor = vendedores.siguiente_vendedor()
+    if _vendedor:
+        lead["responsible_user_id"] = _vendedor["id"]
+
     # Contacto con teléfono/correo (campos estándar de Kommo).
     contacto_cf = []
     tel = (datos.get("telefono") or "").strip()
@@ -111,7 +120,8 @@ def _crear_lead_real(datos: dict, subdominio: str, token: str) -> dict:
         "ok": True,
         "lead_id": lead_id,
         "url": f"{base}/leads/detail/{lead_id}",
-        "round_robin": "lo asigna Kommo según la distribución del pipeline",
+        "vendedor_asignado": (_vendedor["nombre"] if _vendedor else
+                              "según la configuración de Kommo (planilla sin disponibles)"),
         "modo": "real",
         "nota": "Lead creado en Kommo.",
     }

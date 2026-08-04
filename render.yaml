@@ -24,6 +24,8 @@ services:
         sync: false
       - key: MESSENGER_VERIFY_TOKEN
         sync: false
+      - key: VENDEDORES_CSV_URL
+        sync: false
       # No secretos: se fijan aquí
       - key: AGENTE_MODELO
         value: claude-sonnet-4-6
