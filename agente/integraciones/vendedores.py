@@ -19,6 +19,7 @@ import csv
 import io
 import json
 import os
+import re
 import time
 from datetime import datetime
 
@@ -49,6 +50,26 @@ def _dia_hoy() -> str:
     return _DIAS[ahora.weekday()]
 
 
+def _csv_url(url: str) -> str:
+    """Normaliza cualquier enlace de Google Sheets al formato de exportación CSV.
+
+    Acepta tanto el enlace de edición (`.../edit?gid=123`) como el de exportación, y arma
+    `.../export?format=csv&gid=123`. Así funciona pegues la que pegues.
+    """
+    url = url.strip()
+    if "docs.google.com/spreadsheets" not in url:
+        return url  # otra fuente (CSV directo, etc.): usar tal cual
+    if "/export" in url and "format=csv" in url:
+        return url
+    m = re.search(r"/spreadsheets/d/([a-zA-Z0-9\-_]+)", url)
+    if not m:
+        return url
+    sid = m.group(1)
+    g = re.search(r"[?&#]gid=(\d+)", url)
+    gid = g.group(1) if g else "0"
+    return f"https://docs.google.com/spreadsheets/d/{sid}/export?format=csv&gid={gid}"
+
+
 def _leer_planilla() -> list[dict]:
     """Descarga y parsea la planilla (con caché corto). Devuelve filas como dicts."""
     url = (os.getenv("VENDEDORES_CSV_URL") or "").strip()
@@ -56,8 +77,11 @@ def _leer_planilla() -> list[dict]:
         return []
     if _cache["filas"] is not None and (time.time() - _cache["ts"]) < _CACHE_SEG:
         return _cache["filas"]
-    r = httpx.get(url, timeout=15, follow_redirects=True)
+    r = httpx.get(_csv_url(url), timeout=15, follow_redirects=True)
     r.raise_for_status()
+    # Salvavidas: si Google devolvió HTML (p. ej. una URL mal formada), no lo parsees como CSV.
+    if "<html" in r.text[:400].lower() or r.text.lstrip().startswith("<!"):
+        raise ValueError("La URL no devuelve CSV (parece HTML). Revisa VENDEDORES_CSV_URL.")
     filas = list(csv.DictReader(io.StringIO(r.text)))
     _cache["filas"] = filas
     _cache["ts"] = time.time()
