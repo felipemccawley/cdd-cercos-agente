@@ -36,11 +36,16 @@ except Exception as _e:  # noqa: BLE001
 
 @app.get("/round-robin/status")
 def round_robin_status():
-    """Diagnóstico del round robin: ¿está la URL? ¿a quién ve elegible hoy? (no expone secretos)."""
+    """Diagnóstico del round robin: ¿está la URL? ¿qué lee? ¿a quién ve elegible hoy?"""
     from agente.integraciones import vendedores
-    url = os.getenv("VENDEDORES_CSV_URL")
-    salida = {"url_configurada": bool(url), "dia": vendedores._dia_hoy()}
+    url = (os.getenv("VENDEDORES_CSV_URL") or "").strip()
+    salida = {"url_configurada": bool(url), "url_final": url[-45:], "dia": vendedores._dia_hoy()}
     try:
+        vendedores._cache["filas"] = None  # forzar relectura, sin caché
+        filas = vendedores._leer_planilla()
+        salida["n_filas"] = len(filas)
+        salida["columnas"] = list(filas[0].keys()) if filas else []
+        salida["muestra"] = filas[0] if filas else None
         elig = vendedores.elegibles_hoy()
         salida["elegibles_hoy"] = [e["nombre"] for e in elig]
         salida["n_elegibles"] = len(elig)
