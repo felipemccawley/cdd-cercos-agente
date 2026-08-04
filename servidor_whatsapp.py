@@ -33,6 +33,21 @@ try:
 except Exception as _e:  # noqa: BLE001
     print(f"[messenger] router no montado: {type(_e).__name__}: {_e}")
 
+
+@app.get("/round-robin/status")
+def round_robin_status():
+    """Diagnóstico del round robin: ¿está la URL? ¿a quién ve elegible hoy? (no expone secretos)."""
+    from agente.integraciones import vendedores
+    url = os.getenv("VENDEDORES_CSV_URL")
+    salida = {"url_configurada": bool(url), "dia": vendedores._dia_hoy()}
+    try:
+        elig = vendedores.elegibles_hoy()
+        salida["elegibles_hoy"] = [e["nombre"] for e in elig]
+        salida["n_elegibles"] = len(elig)
+    except Exception as e:  # noqa: BLE001
+        salida["error_lectura"] = f"{type(e).__name__}: {e}"
+    return salida
+
 # --- Seguimiento de conversaciones silenciosas -------------------------------
 # Si el cliente deja de responder: a los SEGUIMIENTO_MINUTOS se le envía UN mensaje suave;
 # si sigue en silencio a los RESCATE_MINUTOS, se registra un lead de rescate en Kommo con la
