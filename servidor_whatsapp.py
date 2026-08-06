@@ -39,7 +39,8 @@ def round_robin_status():
     """Diagnóstico del round robin: ¿está la URL? ¿qué lee? ¿a quién ve elegible hoy?"""
     from agente.integraciones import vendedores
     url = (os.getenv("VENDEDORES_CSV_URL") or "").strip()
-    salida = {"url_configurada": bool(url), "url_final": url[-45:], "dia": vendedores._dia_hoy()}
+    salida = {"url_configurada": bool(url), "url_final": url[-45:], "dia": vendedores._dia_hoy(),
+              "columna_usada": vendedores._columna_efectiva()}
     try:
         vendedores._cache["filas"] = None  # forzar relectura, sin caché
         filas = vendedores._leer_planilla()

@@ -50,6 +50,26 @@ def _dia_hoy() -> str:
     return _DIAS[ahora.weekday()]
 
 
+_VIERNES_CORTE_HORA = 17  # viernes 17:00: arranca la cobertura del vendedor del sábado
+_SABADO_CORTE_HORA = 16   # sábado 16:00: termina esa cobertura; pasa a la distribución del domingo
+
+
+def _columna_efectiva() -> str:
+    """Columna de día a usar para la asignación.
+
+    - **Viernes 17:00 → Sábado 16:00:** los leads van al vendedor de la columna **Sab**.
+    - **Sábado 16:00 → fin del Domingo:** se usa la distribución de la columna **Dom**.
+    - El resto del tiempo se usa la columna del día actual.
+    """
+    ahora = datetime.now(_TZ) if _TZ else datetime.now()
+    wd, hora = ahora.weekday(), ahora.hour  # Lun=0 .. Vie=4, Sab=5, Dom=6
+    if (wd == 4 and hora >= _VIERNES_CORTE_HORA) or (wd == 5 and hora < _SABADO_CORTE_HORA):
+        return "Sab"
+    if (wd == 5 and hora >= _SABADO_CORTE_HORA) or wd == 6:
+        return "Dom"
+    return _DIAS[wd]
+
+
 def _csv_url(url: str) -> str:
     """Normaliza cualquier enlace de Google Sheets al formato de exportación CSV.
 
@@ -89,8 +109,9 @@ def _leer_planilla() -> list[dict]:
 
 
 def elegibles_hoy() -> list[dict]:
-    """Vendedores disponibles hoy: Disponible truthy, día de hoy truthy y con Kommo_User_ID."""
-    dia = _dia_hoy()
+    """Vendedores elegibles ahora: Disponible truthy, columna del día efectivo truthy y con
+    Kommo_User_ID. La columna efectiva aplica la ventana de fin de semana (ver _columna_efectiva)."""
+    dia = _columna_efectiva()
     out = []
     for fila in _leer_planilla():
         uid = (fila.get("Kommo_User_ID") or "").strip()
