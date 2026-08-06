@@ -80,10 +80,12 @@ def _crear_lead_real(datos: dict, subdominio: str, token: str) -> dict:
         lead["responsible_user_id"] = _vendedor["id"]
 
     # Contacto con teléfono/correo (campos estándar de Kommo).
+    # El teléfono va como MOB (móvil): es el celular del cliente, y evita el campo
+    # "Teléfono oficina" (WORK), que en la cuenta puede estar restringido a admins.
     contacto_cf = []
     tel = (datos.get("telefono") or "").strip()
     if tel.lower() not in _PLACEHOLDER_TEL:
-        contacto_cf.append({"field_code": "PHONE", "values": [{"value": tel, "enum_code": "WORK"}]})
+        contacto_cf.append({"field_code": "PHONE", "values": [{"value": tel, "enum_code": "MOB"}]})
     if datos.get("correo"):
         contacto_cf.append({"field_code": "EMAIL", "values": [{"value": datos["correo"], "enum_code": "WORK"}]})
 
