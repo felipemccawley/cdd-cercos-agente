@@ -93,6 +93,10 @@ def _crear_lead_real(datos: dict, subdominio: str, token: str) -> dict:
     contacto = {"name": nombre}
     if contacto_cf:
         contacto["custom_fields_values"] = contacto_cf
+    # El contacto debe quedar a nombre del MISMO vendedor que el lead; si no, queda a nombre del
+    # dueño de la integración y los vendedores (que solo ven contactos propios) no ven el teléfono.
+    if _vendedor:
+        contacto["responsible_user_id"] = _vendedor["id"]
     embedded["contacts"] = [contacto]
     lead["_embedded"] = embedded
 
