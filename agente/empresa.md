@@ -20,10 +20,12 @@ sur de Chile**.
 - **Accesorio:** brazo de seguridad anti-escalada (se monta sobre el poste).
 - Todos los productos son **galvanizados y pintados en polvo verde**.
 
-## Sucursal
+## Sucursales / bodegas
 
 - **Concepción (oficina, sala de ventas y bodega):** Ernesto Pinto Lagarrigue 580, San Pedro de
   la Paz, Concepción, Región del Biobío. Atención presencial, retiro y despachos.
+- **Chimbarongo, O'Higgins (bodega):** Ruta I-90 km 2, Centinela, Chimbarongo, Región de O'Higgins.
+  Mencionar **solo** a clientes de la Región de O'Higgins o sus cercanías.
 
 ## Despacho y retiro
 
