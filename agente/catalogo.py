@@ -35,6 +35,29 @@ def _precio_fijacion() -> int | float | None:
     return _precio_componente(FIJACION_ID)
 
 
+def _precio_modulo(prod: dict) -> dict | None:
+    """Precio de referencia de UN módulo de cerco: 1 panel + 1 poste + sus fijaciones.
+
+    Es lo que se usa cuando el cliente pregunta "cuánto el metro lineal": un módulo cubre 2,5 m
+    (el ancho del panel). Devuelve neto, con IVA y la cobertura.
+    """
+    panel = prod.get("panel", {})
+    poste = prod.get("poste", {})
+    p_panel = panel.get("precio_neto_clp")
+    p_poste = poste.get("precio_neto_clp")
+    if not isinstance(p_panel, (int, float)) or not isinstance(p_poste, (int, float)):
+        return None
+    fpp = poste.get("fijaciones_por_poste")
+    p_fij = _precio_fijacion()
+    neto = p_panel + p_poste + (int(fpp) * p_fij if fpp and p_fij else 0)
+    return {
+        "detalle": "1 panel + 1 poste + fijaciones (cubre 2,5 m)",
+        "cubre_m": ANCHO_PANEL_M,
+        "neto_clp": round(neto),
+        "con_iva_clp": round(neto * (1 + IVA)),
+    }
+
+
 def paneles_para(metros_lineales: float) -> int:
     """Nº de paneles para cubrir un tramo (redondea hacia arriba; mínimo 1)."""
     return max(1, math.ceil(float(metros_lineales) / ANCHO_PANEL_M))
@@ -120,6 +143,12 @@ def _resumen(cat_nombre: str, cat: dict, prod: dict) -> dict:
             out["alto_m"] = panel["alto_m"]
         if panel.get("alambre_mm"):
             out["alambre_mm"] = panel["alambre_mm"]
+        mod = _precio_modulo(prod)
+        if mod:
+            out["precio_metro_referencia"] = (
+                f"{_clp(mod['neto_clp'])} + IVA ({_clp(mod['con_iva_clp'])} c/IVA) por módulo "
+                f"de 2,5 m (1 panel + 1 poste + fijaciones)"
+            )
     if prod.get("advertencia"):
         out["advertencia"] = prod["advertencia"]
     return out
@@ -218,6 +247,7 @@ def cotizar_cerco(producto_id: str, metros_lineales: float) -> dict:
                         if enterrado_m is not None else None),
         },
         "admite_brazo_antiescalada": admite_brazo,
+        "precio_metro_referencia": _precio_modulo(prod),
         "neto_clp": round(neto),
         "iva_clp": iva,
         "total_clp": total,
