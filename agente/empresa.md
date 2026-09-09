@@ -24,8 +24,9 @@ sur de Chile**.
 
 - **Concepción (oficina, sala de ventas y bodega):** Ernesto Pinto Lagarrigue 580, San Pedro de
   la Paz, Concepción, Región del Biobío. Atención presencial, retiro y despachos.
-- **Chimbarongo, O'Higgins (bodega):** Ruta I-90 km 2, Centinela, Chimbarongo, Región de O'Higgins.
-  Mencionar **solo** a clientes de la Región de O'Higgins o sus cercanías.
+- **San Fernando, O'Higgins (bodega):** dirección real Ruta I-90 km 2, Centinela, Chimbarongo,
+  Región de O'Higgins. **Al cliente menciónala como "San Fernando"** (le queda más cercano y
+  natural). Mencionar **solo** a clientes de la Región de O'Higgins o sus cercanías.
 
 ## Despacho y retiro
 
