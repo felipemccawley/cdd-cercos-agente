@@ -121,7 +121,11 @@ def elegibles_hoy() -> list[dict]:
             continue
         if not _truthy(fila.get(dia, "")):
             continue
-        out.append({"id": int(uid), "nombre": (fila.get("Vendedor") or "").strip()})
+        out.append({
+            "id": int(uid),
+            "nombre": (fila.get("Vendedor") or "").strip(),
+            "telefono": (fila.get("Telefono") or fila.get("Teléfono") or "").strip(),
+        })
     # Orden estable por id, para que el round robin sea consistente.
     out.sort(key=lambda v: v["id"])
     return out

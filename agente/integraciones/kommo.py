@@ -128,6 +128,7 @@ def _crear_lead_real(datos: dict, subdominio: str, token: str) -> dict:
         "url": f"{base}/leads/detail/{lead_id}",
         "vendedor_asignado": (_vendedor["nombre"] if _vendedor else
                               "según la configuración de Kommo (planilla sin disponibles)"),
+        "vendedor_telefono": (_vendedor.get("telefono") if _vendedor else None),
         "modo": "real",
         "nota": "Lead creado en Kommo.",
     }
