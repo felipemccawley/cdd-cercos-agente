@@ -107,8 +107,14 @@ def _crear_lead_real(datos: dict, subdominio: str, token: str) -> dict:
         creado = r.json()[0]
         lead_id = creado["id"]
 
-        # Notas: (1) resumen del proyecto y (2) la conversación completa con el agente.
-        notas = [{"note_type": "common", "params": {"text": _nota_detalle(datos)}}]
+        # Notas: (1) resumen del proyecto (incluye el ejecutivo asignado por round robin, para que
+        # quede visible en Kommo aunque la conversación se guarde justo antes del mensaje final) y
+        # (2) la conversación completa con el agente.
+        detalle = _nota_detalle(datos)
+        if _vendedor:
+            _tel = _vendedor.get("telefono")
+            detalle += f"\nEjecutivo asignado: {_vendedor['nombre']}" + (f" ({_tel})" if _tel else "")
+        notas = [{"note_type": "common", "params": {"text": detalle}}]
         conversacion = datos.get("_conversacion")
         if conversacion:
             notas.append({
