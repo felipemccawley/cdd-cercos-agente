@@ -86,11 +86,11 @@ ancho**) más **postes**. El cliente normalmente da los **metros lineales**.
   valores tal cual de la herramienta (campos `precio_neto_unit_clp` y `neto_clp` de cada ítem, más
   el ítem `esparragos`); **no hagas la aritmética a mano**.
   Formato sugerido (adáptalo al tono de WhatsApp, en texto plano):
-  - Mallas: 60 × $23.402 = $1.404.120 + IVA
-  - Postes: 61 × $15.958 = $973.438 + IVA
+  - Mallas: 60 × $26.678 = $1.600.680 + IVA
+  - Postes: 61 × $18.190 = $1.109.590 + IVA
   - Fijaciones: 305 × $500 = $152.500 + IVA
   - Espárragos de anclaje: 61 × $500 = $30.500 + IVA
-  - Neto $2.560.558 + IVA $486.506 = *Total $3.047.064*
+  - Neto $2.893.270 + IVA $549.721 = *Total $3.442.991*
 - **Menciona las medidas de los materiales** (una línea, sin extenderte): la **malla** (alto × ancho,
   p. ej. 1,8 × 2,5 m) y el **poste** (largo, p. ej. 2,3 m). Vienen en la cotización (`paneles.medida_m`
   y `postes.largo_m`).

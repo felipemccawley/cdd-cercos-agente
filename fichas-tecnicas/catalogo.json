@@ -2,10 +2,10 @@
   "_meta": {
     "descripcion": "Catálogo oficial de CDS - Cercos de Seguridad (cercosdeseguridad.cl). Fuente de verdad para el Agente Comercial IA. El agente NUNCA inventa specs ni precios: si un campo dice 'no_especificado', lo declara y deriva a un ejecutivo.",
     "fuentes": {
-      "precios": "https://www.cercosdeseguridad.cl (tienda Shopify, extraído 2026-07-06)",
+      "precios": "https://www.cercosdeseguridad.cl (tienda Shopify, extraído 2026-12-07)",
       "specs_tecnicas": "Cuestionario de descubrimiento CDS + páginas de producto del sitio."
     },
-    "fecha_actualizacion": "2026-07-06",
+    "fecha_actualizacion": "2026-12-07",
     "moneda": "CLP",
     "reglas_precio": {
       "todos": "Los precios están publicados en NETO. El total al cliente = neto + IVA (19%). Usa cotizar_cerco / cotizar_componente para calcular; no hagas la aritmética a mano."
@@ -47,14 +47,14 @@
             "ancho_m": 2.5,
             "alto_m": 1.8,
             "alambre_mm": 4.2,
-            "precio_neto_clp": 21420,
+            "precio_neto_clp": 23350,
             "shopify_variant_id": "48750433042675"
           },
           "poste": {
             "descripcion": "Poste 2,3 m, sección 60x60x1,5 mm",
             "largo_m": 2.3,
             "seccion": "60x60x1,5 mm",
-            "precio_neto_clp": 14698,
+            "precio_neto_clp": 15950,
             "shopify_variant_id": "48750600716531",
             "fijaciones_por_poste": 4
           },
@@ -73,14 +73,14 @@
             "ancho_m": 2.5,
             "alto_m": 2.08,
             "alambre_mm": 4.2,
-            "precio_neto_clp": 23402,
+            "precio_neto_clp": 26678,
             "shopify_variant_id": "48750433075443"
           },
           "poste": {
             "descripcion": "Poste 2,6 m, sección 60x60x1,5 mm",
             "largo_m": 2.6,
             "seccion": "60x60x1,5 mm",
-            "precio_neto_clp": 15958,
+            "precio_neto_clp": 18190,
             "shopify_variant_id": "48750600749299",
             "fijaciones_por_poste": 5
           },
@@ -114,7 +114,7 @@
             "descripcion": "Poste 3,0 m, sección 60x60x2 mm",
             "largo_m": 3.0,
             "seccion": "60x60x2 mm",
-            "precio_neto_clp": 18490,
+            "precio_neto_clp": 21200,
             "shopify_variant_id": "48750600782067",
             "fijaciones_por_poste": 5,
             "advertencia": "Poste asignado al 358 por el cuestionario; confirmar compatibilidad con un ejecutivo."
@@ -134,14 +134,14 @@
           "id": "comp-panel-3d-180",
           "nombre": "Panel 3D 1,80 x 2,50 m (alambre 4,2 mm)",
           "unidad": "panel",
-          "precio_neto_clp": 21420,
+          "precio_neto_clp": 23350,
           "shopify_variant_id": "48750433042675"
         },
         {
           "id": "comp-panel-3d-208",
           "nombre": "Panel 3D 2,08 x 2,50 m (alambre 4,2 mm)",
           "unidad": "panel",
-          "precio_neto_clp": 23402,
+          "precio_neto_clp": 26678,
           "shopify_variant_id": "48750433075443"
         },
         {
@@ -155,21 +155,21 @@
           "id": "comp-poste-23",
           "nombre": "Poste 2,3 m (60x60x1,5 mm)",
           "unidad": "poste",
-          "precio_neto_clp": 14698,
+          "precio_neto_clp": 15950,
           "shopify_variant_id": "48750600716531"
         },
         {
           "id": "comp-poste-26",
           "nombre": "Poste 2,6 m (60x60x1,5 mm)",
           "unidad": "poste",
-          "precio_neto_clp": 15958,
+          "precio_neto_clp": 18190,
           "shopify_variant_id": "48750600749299"
         },
         {
           "id": "comp-poste-30",
           "nombre": "Poste 3,0 m (60x60x2 mm)",
           "unidad": "poste",
-          "precio_neto_clp": 18490,
+          "precio_neto_clp": 21200,
           "shopify_variant_id": "48750600782067"
         },
         {

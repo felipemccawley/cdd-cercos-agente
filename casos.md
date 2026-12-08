@@ -42,16 +42,16 @@ ChilePastos (ver `PLAYBOOK-NUEVOS-AGENTES.md` en la carpeta padre `Claude/`).
 - **Contacto/postventa:** Ventas@cercosdeseguridad.cl. Teléfono de llamadas: por confirmar.
 - **Respaldo:** 8 años en el rubro, +20.000 metros lineales instalados en el sur de Chile.
 
-## Catálogo (precios netos, extraídos del sitio Shopify 2026-07-06)
+## Catálogo (precios netos, extraídos del sitio Shopify 2026-12-07)
 
 | Producto | Neto | Variant Shopify |
 |---|---|---|
-| Panel 3D 1,80 × 2,5 m (4,2 mm) | $21.420 | 48750433042675 |
-| Panel 3D 2,08 × 2,5 m (4,2 mm) | $23.402 | 48750433075443 |
+| Panel 3D 1,80 × 2,5 m (4,2 mm) | $23.350 | 48750433042675 |
+| Panel 3D 2,08 × 2,5 m (4,2 mm) | $26.678 | 48750433075443 |
 | Panel 358 2,40 × 2,5 m (4 mm) | $110.900 | 48750635155699 |
-| Poste 2,3 m (60×60×1,5) | $14.698 | 48750600716531 |
-| Poste 2,6 m (60×60×1,5) | $15.958 | 48750600749299 |
-| Poste 3,0 m (60×60×2) | $18.490 | 48750600782067 |
+| Poste 2,3 m (60×60×1,5) | $15.950 | 48750600716531 |
+| Poste 2,6 m (60×60×1,5) | $18.190 | 48750600749299 |
+| Poste 3,0 m (60×60×2) | $21.200 | 48750600782067 |
 | Brazo anti-escalada | $6.200 | 48750604517619 |
 | Fijación doble + tornillo antirrobo | $500 | 49838994587891 |
 
